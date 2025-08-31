@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offcanvas Overlay</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-open {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 24px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-open:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Offcanvas Styles */
+        .offcanvas-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1040;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        
+        .offcanvas-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .offcanvas {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100%;
+            background-color: white;
+            z-index: 1050;
+            box-shadow: -2px 0 12px rgba(0, 0, 0, 0.2);
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        
+        .offcanvas.active {
+            right: 0;
+        }
+        
+        .offcanvas-header {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .offcanvas-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        .btn-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6c757d;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-close:hover {
+            color: #343a40;
+        }
+        
+        .offcanvas-body {
+            padding: 20px;
+            flex-grow: 1;
+        }
+        
+        .offcanvas-footer {
+            padding: 20px;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+            border: none;
+        }
+        
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: #333;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Offcanvas Overlay Demo</h1>
+            <p>Click the button below to open the offcanvas panel</p>
+        </header>
+        
+        <div class="content">
+            <div class="card">
+                <h2>About Offcanvas</h2>
+                <p>An offcanvas component is a panel that slides in from the edge of the screen, typically used for navigation, shopping carts, or settings.</p>
+            </div>
+            
+            <div class="card">
+                <h2>How It Works</h2>
+                <p>This component overlays all page content and pushes nothing, providing a focused experience for the user.</p>
+            </div>
+            
+            <div class="card">
+                <h2>Usage Examples</h2>
+                <p>Offcanvas is perfect for mobile navigation menus, detail views, forms, and contextual information panels.</p>
+            </div>
+        </div>
+        
+        <button class="btn-open" id="openOffcanvas">Open Offcanvas</button>
+    </div>
+    
+    <!-- Offcanvas Overlay -->
+    <div class="offcanvas-overlay" id="offcanvasOverlay"></div>
+    
+    <div class="offcanvas" id="offcanvas">
+        <div class="offcanvas-header">
+            <h2 class="offcanvas-title">Offcanvas Panel</h2>
+            <button class="btn-close" id="closeOffcanvas">&times;</button>
+        </div>
+        
+        <div class="offcanvas-body">
+            <p>This is an example of an offcanvas component that slides in from the right side of the screen.</p>
+            
+            <h3>Features</h3>
+            <ul>
+                <li>Slides in from the right</li>
+                <li>Overlays page content</li>
+                <li>Smooth animations</li>
+                <li>Responsive design</li>
+                <li>Close button</li>
+                <li>Backdrop overlay</li>
+            </ul>
+            
+            <p>You can place any content here including forms, navigation links, or information panels.</p>
+        </div>
+        
+        <div class="offcanvas-footer">
+            <button class="btn btn-secondary">Cancel</button>
+            <button class="btn btn-primary">Save Changes</button>
+        </div>
+    </div>
+    
+    <script>
+        // Get DOM elements
+        const openButton = document.getElementById('openOffcanvas');
+        const closeButton = document.getElementById('closeOffcanvas');
+        const offcanvasOverlay = document.getElementById('offcanvasOverlay');
+        const offcanvas = document.getElementById('offcanvas');
+        
+        // Open offcanvas
+        openButton.addEventListener('click', () => {
+            offcanvas.classList.add('active');
+            offcanvasOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        });
+        
+        // Close offcanvas
+        function closeOffcanvas() {
+            offcanvas.classList.remove('active');
+            offcanvasOverlay.classList.remove('active');
+            document.body.style.overflow = ''; // Re-enable scrolling
+        }
+        
+        closeButton.addEventListener('click', closeOffcanvas);
+        offcanvasOverlay.addEventListener('click', closeOffcanvas);
+        
+        // Close with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && offcanvas.classList.contains('active')) {
+                closeOffcanvas();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, EventEmitter, OnDestroy, OnInit, Output, signal } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
@@ -28,6 +28,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   cartCount = signal(0);
   private cartSub!: Subscription;
   constructor(private _dialog: MatDialog, private cartService: CartService) {}
+  @Output() openCartResizale = new EventEmitter<void>();
 
   ngOnInit(): void {
     this.cartSub = this.cartService.cartCountObs$.subscribe({
@@ -46,7 +47,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
     });
   }
 
-  gotoCart() {}
+  gotoCart() {
+    console.log(this.cartCount());
+    /**
+     * Open Resizable
+     */
+    this.openCartResizale.emit();
+  }
 
   ngOnDestroy(): void {
     this.cartSub && this.cartSub.unsubscribe();

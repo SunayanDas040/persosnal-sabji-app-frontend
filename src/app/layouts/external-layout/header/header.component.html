@@ -33,7 +33,10 @@
             (click)="gotoCart()"
           >
             @if (cartCount() !== 0) {
-            <sup class="noti-div">{{ cartCount() }}</sup>
+            <sup
+              class="noti-div inline-block w-7 h-7 flex justify-center items-center text-sm"
+              >{{ cartCount() }}</sup
+            >
             }
             <mat-icon class="">shopping_cart</mat-icon>
             <!-- <label class="m-0">Cart</label>s -->

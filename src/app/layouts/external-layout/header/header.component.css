@@ -7,8 +7,6 @@ mat-toolbar {
 }
 
 .noti-div {
-  height: 30px;
-  width: 30px;
   border-radius: 50%;
   background-color: rgb(255, 72, 55);
   color: white;
@@ -16,4 +14,7 @@ mat-toolbar {
 
 .cart-btn .mat-icon {
   margin-right: 0;
+  font-size: 24px; /* Or your desired size */
+  width: 24px; /* Match width and height for consistency */
+  height: 24px;
 }
