@@ -1,5 +1,6 @@
 <div>
-    <app-header></app-header>
+    <app-header (openCartResizale)="openResizable()"></app-header>
     <router-outlet></router-outlet>
     <app-footer></app-footer>
+    <app-resizable class="resizable" [isOpen]="isMenuOpen" (closeMenu)="isMenuOpen = false"></app-resizable>
 </div>
