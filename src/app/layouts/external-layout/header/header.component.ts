@@ -1,4 +1,11 @@
-import { Component, EventEmitter, OnDestroy, OnInit, Output, signal } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  OnDestroy,
+  OnInit,
+  Output,
+  signal,
+} from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
@@ -31,11 +38,17 @@ export class HeaderComponent implements OnInit, OnDestroy {
   @Output() openCartResizale = new EventEmitter<void>();
 
   ngOnInit(): void {
+    const savedCount: number = localStorage.getItem('cart_count')
+      ? Number(localStorage.getItem('cart_count'))
+      : 0;
+    this.cartCount.set(savedCount);
     this.cartSub = this.cartService.cartCountObs$.subscribe({
       next: (incrDecr: boolean) => {
-        this.cartCount.update((prevCount: number) =>
-          incrDecr ? prevCount + 1 : prevCount - 1
-        );
+        this.cartCount.update((prevCount: number) => {
+          const count = incrDecr ? prevCount + 1 : prevCount - 1;
+          localStorage.setItem('cart_count', String(count));
+          return count;
+        });
       },
     });
   }

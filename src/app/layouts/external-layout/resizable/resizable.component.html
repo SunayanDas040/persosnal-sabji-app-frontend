@@ -2,20 +2,22 @@
 <button (click)="openPanel()">Open Offcanvas</button>
 
 <!-- Overlay -->
-<div class="offcanvas-overlay"
-     *ngIf="isOpen"
-     @overlayAnimation
-     (click)="closePanel()">
-</div>
+<div
+  class="offcanvas-overlay"
+  *ngIf="isOpen"
+  @overlayAnimation
+  (click)="closePanel()"
+></div>
 
 <!-- Offcanvas Panel -->
-<aside class="offcanvas"
-       *ngIf="isOpen"
-       [ngStyle]="{'width.px': panelWidth}"
-       @panelAnimation
-       (click)="$event.stopPropagation()"
-       [attr.aria-hidden]="!isOpen">
-
+<aside
+  class="offcanvas"
+  *ngIf="isOpen"
+  [ngStyle]="{ 'width.px': panelWidth }"
+  @panelAnimation
+  (click)="$event.stopPropagation()"
+  [attr.aria-hidden]="!isOpen"
+>
   <!-- Drag Handle -->
   <div class="resize-handle" (mousedown)="startResize($event)">
     <div class="grip-lines"></div>
@@ -24,11 +26,34 @@
   <!-- Content -->
   <div class="content">
     <div class="content-header">
-        <h2>Your Cart</h2>
-        <button matTooltip="Info about the action" (click)="closePanel()">X</button>
+      <h2>Your Cart</h2>
+      <button matTooltip="Info about the action" (click)="closePanel()">
+        X
+      </button>
     </div>
-    
+
     <p>Your cart: manage items and place your order.</p>
-    
+    <div class="cart-container">
+      @for (item of cartItems(); track $index) {
+      <div class="cart-item">
+        <div class="product-info">
+          <img
+            class="product-img"
+            [src]="item.imageSrc"
+            alt=""
+          />
+          <p class="product-name">{{item.name}}</p>
+        </div>
+        <div class="product-count">
+          <div class="plus">
+            <mat-icon>add</mat-icon>
+          </div>
+          <div class="count">100</div>
+          <div class="minus"><mat-icon class="">remove</mat-icon></div>
+        </div>
+      </div>
+      }
+      <button mat-button class="clear-btn" (click)="onClearCart()"><span class="clear-btn-text">Clear</span></button>
+    </div>
   </div>
 </aside>

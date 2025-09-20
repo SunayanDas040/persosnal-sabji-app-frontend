@@ -12,7 +12,7 @@
       <mat-card-content class="p-2 mt-4">
         <mat-form-field appearance="outline" class="w-full">
           <mat-label>Please Select Quantity</mat-label>
-          <mat-select (valueChange)="changeValue($event)">
+          <mat-select (valueChange)="changeValue($event, item)">
             @if (selectedQuantity) {
             <mat-select-trigger>{{
               selectedQuantity.quantity
