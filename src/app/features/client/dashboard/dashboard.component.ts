@@ -40,10 +40,11 @@ export class DashboardComponent implements OnInit {
     console.log('Client Dashboard');
   }
 
-  changeValue(event: any) {
+  changeValue(event: any, product: any) {
     console.log(event);
     this.selectedQuantity = event;
     this.cartService.incrementCount();
+    this.cartService.addToCart({...event, ...product});
   }
 
   addQuantity(event: any) {
